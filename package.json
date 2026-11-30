@@ -1,0 +1,21 @@
+
+{
+  "name": "kian-ai-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Secure backend for KIAN AI mobile app",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "openai": "^7.65.0"
+  }
+}
