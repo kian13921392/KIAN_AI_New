@@ -1,1 +1,35 @@
+name: Build KIAN AI APK
 
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Create Flutter project
+        run: |
+          flutter create --platforms=android kian_app
+          cp pubspec.yaml kian_app/pubspec.yaml
+          cp -r lib kian_app/lib
+
+      - name: Build APK
+        working-directory: kian_app
+        run: |
+          flutter pub get
+          flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: KIAN-AI-APK
+          path: kian_app/build/app/outputs/flutter-apk/app-release.apk
